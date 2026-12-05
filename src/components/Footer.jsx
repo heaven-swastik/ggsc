@@ -1,5 +1,6 @@
 import { FaInstagram, FaLinkedin, FaYoutube, FaGithub } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
+import { Link } from "react-router-dom";
 
 const socialLinks = [
   { href: "https://instagram.com/ggsc_uemk", icon: <FaInstagram />, label: "Instagram", color: "#EA4335" },
@@ -10,7 +11,7 @@ const socialLinks = [
 ];
 
 const Footer = () => (
-  <footer className="w-screen bg-white border-t border-black/6 relative overflow-hidden">
+  <footer className="w-full bg-white border-t border-black/6 relative overflow-hidden">
     <div className="absolute top-0 left-0 right-0 h-[2px]"
       style={{ background: "linear-gradient(90deg,#4285F4,#EA4335,#FBBC05,#34A853)" }} />
     <div className="absolute inset-0 dot-grid-bg opacity-15 pointer-events-none" />
@@ -20,10 +21,8 @@ const Footer = () => (
         {/* brand */}
         <div className="flex flex-col items-center md:items-start gap-1">
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg flex items-center justify-center text-white text-sm select-none"
-              style={{ background: "linear-gradient(135deg,#4285F4,#EA4335)" }}>
-              <span style={{ fontFamily: "'Bungee', sans-serif", fontSize: "14px" }}>G</span>
-            </div>
+            <img src="/img/main.png" alt="GGSC"
+              className="w-7 h-7 rounded-lg object-cover select-none" />
             <span style={{ fontFamily: "'Bungee', sans-serif", fontSize: "14px", letterSpacing: "0.12em", color: "#0a0a0a" }}>GGSC</span>
           </div>
           <p style={{ fontFamily: "'Nanum Gothic', sans-serif", fontSize: "10px", color: "rgba(0,0,0,0.35)", letterSpacing: "0.1em", textTransform: "uppercase" }}>Google Gemini Student Community</p>
@@ -32,14 +31,30 @@ const Footer = () => (
 
         {/* nav links */}
         <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-          {["Discussion Board","Events","Team","Contact"].map((item, i) => (
-            <a key={i} href={`#${item.toLowerCase().replace(/\s+/g,"-")}`}
-              style={{ fontFamily: "'Nanum Gothic', sans-serif", fontSize: "10px", textTransform: "uppercase", letterSpacing: "0.12em", color: "rgba(0,0,0,0.4)", transition: "color 0.2s" }}
-              onMouseEnter={e => e.currentTarget.style.color = "#0a0a0a"}
-              onMouseLeave={e => e.currentTarget.style.color = "rgba(0,0,0,0.4)"}>
-              {item}
-            </a>
-          ))}
+          <Link to="/discussion"
+            style={{ fontFamily: "'Nanum Gothic', sans-serif", fontSize: "10px", textTransform: "uppercase", letterSpacing: "0.12em", color: "rgba(0,0,0,0.4)", transition: "color 0.2s" }}
+            onMouseEnter={e => e.currentTarget.style.color = "#0a0a0a"}
+            onMouseLeave={e => e.currentTarget.style.color = "rgba(0,0,0,0.4)"}>
+            Discussion Board
+          </Link>
+          <Link to="/events"
+            style={{ fontFamily: "'Nanum Gothic', sans-serif", fontSize: "10px", textTransform: "uppercase", letterSpacing: "0.12em", color: "rgba(0,0,0,0.4)", transition: "color 0.2s" }}
+            onMouseEnter={e => e.currentTarget.style.color = "#0a0a0a"}
+            onMouseLeave={e => e.currentTarget.style.color = "rgba(0,0,0,0.4)"}>
+            Events
+          </Link>
+          <Link to="/teams"
+            style={{ fontFamily: "'Nanum Gothic', sans-serif", fontSize: "10px", textTransform: "uppercase", letterSpacing: "0.12em", color: "rgba(0,0,0,0.4)", transition: "color 0.2s" }}
+            onMouseEnter={e => e.currentTarget.style.color = "#0a0a0a"}
+            onMouseLeave={e => e.currentTarget.style.color = "rgba(0,0,0,0.4)"}>
+            Team
+          </Link>
+          <a href="/#contact"
+            style={{ fontFamily: "'Nanum Gothic', sans-serif", fontSize: "10px", textTransform: "uppercase", letterSpacing: "0.12em", color: "rgba(0,0,0,0.4)", transition: "color 0.2s" }}
+            onMouseEnter={e => e.currentTarget.style.color = "#0a0a0a"}
+            onMouseLeave={e => e.currentTarget.style.color = "rgba(0,0,0,0.4)"}>
+            Contact
+          </a>
           <a href="mailto:gambassador2025@gmail.com"
             style={{ fontFamily: "'Nanum Gothic', sans-serif", fontSize: "10px", textTransform: "uppercase", letterSpacing: "0.12em", color: "#4285F4" }}>
             gambassador2025@gmail.com

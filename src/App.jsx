@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Routes, Route, useLocation, Navigate } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -11,15 +12,38 @@ import Features from "./components/Features";
 import StackedCards from "./components/StackedCards";
 import Story from "./components/Story";
 import Events from "./components/Events";
+import Gallery from "./components/Gallery";
 import Team from "./components/Team";
 import Contact from "./components/Contact";
 import VintageMemory from "./components/VintageMemory";
 import Footer from "./components/Footer";
+import DiscussionBoard from "./components/DiscussionBoard";
+import NotFound from "./components/NotFound";
+import Cydropreneur from "./components/Cydropreneur";
+import AdminLogin from "./components/Admin/AdminLogin";
+import AdminDashboard from "./components/Admin/AdminDashboard";
 
 gsap.registerPlugin(ScrollTrigger);
 
+function HomePage() {
+  return (
+    <>
+      <Hero />
+      <About />
+      <HorizontalScroll />
+      <BigTextScroll />
+      <Features />
+      <StackedCards />
+      <Story />
+      <Contact />
+      <VintageMemory />
+    </>
+  );
+}
+
 /* ─── Ultra-Smooth Negative Cursor ─────────────── */
 const NegativeCursor = () => {
+  const [isTouch] = useState(() => typeof window !== "undefined" && "ontouchstart" in window);
   const ringRef = useRef(null);
   const dotRef = useRef(null);
   const labelRef = useRef(null);
@@ -27,8 +51,13 @@ const NegativeCursor = () => {
   const pos = useRef({ x: -100, y: -100 });
   const isText = useRef(false);
   const isLink = useRef(false);
+  const location = useLocation();
+
+  if (isTouch) return null;
 
   useEffect(() => {
+    if ("ontouchstart" in window) return;
+
     const ring = ringRef.current;
     const dot = dotRef.current;
     const label = labelRef.current;
@@ -103,14 +132,12 @@ const NegativeCursor = () => {
 
     window.addEventListener("mousemove", onMove, { passive: true });
 
-    // Text hover - on all text-containing elements
     const textEls = document.querySelectorAll("p, h1, h2, h3, h4, span:not(button span), li");
     textEls.forEach(el => {
       el.addEventListener("mouseenter", onEnterText);
       el.addEventListener("mouseleave", onLeaveText);
     });
 
-    // Link hover - exclude buttons
     const linkEls = document.querySelectorAll("a, [role=button], .ethos-card, .team-card-item");
     linkEls.forEach(el => {
       el.addEventListener("mouseenter", onEnterLink);
@@ -129,7 +156,7 @@ const NegativeCursor = () => {
         el.removeEventListener("mouseleave", onLeaveLink);
       });
     };
-  }, []);
+  }, [location]);
 
   return (
     <>
@@ -171,7 +198,6 @@ const GoogleGradientBG = () => {
   const blob4 = useRef(null);
 
   useEffect(() => {
-    // Slow-breathing blob animations
     gsap.to(blob1.current, { x: 60, y: -40, duration: 8, ease: "sine.inOut", yoyo: true, repeat: -1 });
     gsap.to(blob2.current, { x: -80, y: 60, duration: 11, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 2 });
     gsap.to(blob3.current, { x: 40, y: 80, duration: 9, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 1 });
@@ -181,39 +207,32 @@ const GoogleGradientBG = () => {
   return (
     <div style={{
       position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0, overflow: "hidden",
-      // Base: warm off-white with a subtle tint
       background: "#f8f6f2",
     }}>
-      {/* Blue blob - top right */}
       <div ref={blob1} style={{
         position: "absolute", width: "70vw", height: "70vw",
         top: "-25vw", right: "-20vw", borderRadius: "50%",
         background: "radial-gradient(circle at 40% 40%, rgba(66,133,244,0.22) 0%, rgba(66,133,244,0.08) 40%, transparent 70%)",
         filter: "blur(60px)",
       }} />
-      {/* Red blob - bottom left */}
       <div ref={blob2} style={{
         position: "absolute", width: "60vw", height: "60vw",
         bottom: "-20vw", left: "-15vw", borderRadius: "50%",
         background: "radial-gradient(circle at 60% 60%, rgba(234,67,53,0.18) 0%, rgba(234,67,53,0.07) 40%, transparent 70%)",
         filter: "blur(70px)",
       }} />
-      {/* Yellow blob - center */}
       <div ref={blob3} style={{
         position: "absolute", width: "50vw", height: "50vw",
         top: "30%", left: "25%", borderRadius: "50%",
         background: "radial-gradient(circle, rgba(251,188,5,0.14) 0%, rgba(251,188,5,0.05) 45%, transparent 70%)",
         filter: "blur(80px)",
       }} />
-      {/* Green blob - bottom right */}
       <div ref={blob4} style={{
         position: "absolute", width: "55vw", height: "55vw",
         bottom: "5%", right: "-10vw", borderRadius: "50%",
         background: "radial-gradient(circle, rgba(52,168,83,0.16) 0%, rgba(52,168,83,0.06) 45%, transparent 70%)",
         filter: "blur(70px)",
       }} />
-
-      {/* Subtle mesh gradient overlay */}
       <div style={{
         position: "absolute", inset: 0,
         background: `
@@ -221,39 +240,31 @@ const GoogleGradientBG = () => {
           conic-gradient(from 180deg at 80% 80%, rgba(234,67,53,0.05) 0deg, transparent 60deg, transparent 300deg, rgba(234,67,53,0.03) 360deg)
         `,
       }} />
-
-      {/* Fine dot grid */}
       <div style={{
         position: "absolute", inset: 0,
         backgroundImage: "radial-gradient(circle, rgba(66,133,244,0.08) 1px, transparent 1px)",
         backgroundSize: "44px 44px",
         opacity: 0.5,
       }} />
-
-      {/* Decorative SVG rings */}
       <svg style={{
         position: "absolute", top: "-8%", right: "-8%",
         width: "60vw", height: "60vw", opacity: 0.04,
         pointerEvents: "none",
       }} viewBox="0 0 500 500" fill="none">
-        <circle cx="250" cy="250" r="240" stroke="#4285F4" strokeWidth="1.5"/>
-        <circle cx="250" cy="250" r="180" stroke="#EA4335" strokeWidth="1" strokeDasharray="10 8"/>
-        <circle cx="250" cy="250" r="120" stroke="#FBBC05" strokeWidth="0.8"/>
-        <circle cx="250" cy="250" r="60" stroke="#34A853" strokeWidth="0.6" strokeDasharray="4 6"/>
+        <circle cx="250" cy="250" r="240" stroke="#4285F4" strokeWidth="1.5" />
+        <circle cx="250" cy="250" r="180" stroke="#EA4335" strokeWidth="1" strokeDasharray="10 8" />
+        <circle cx="250" cy="250" r="120" stroke="#FBBC05" strokeWidth="0.8" />
+        <circle cx="250" cy="250" r="60" stroke="#34A853" strokeWidth="0.6" strokeDasharray="4 6" />
       </svg>
-
-      {/* Bottom left smaller rings */}
       <svg style={{
         position: "absolute", bottom: "-5%", left: "-5%",
         width: "40vw", height: "40vw", opacity: 0.035,
         pointerEvents: "none",
       }} viewBox="0 0 300 300" fill="none">
-        <circle cx="150" cy="150" r="140" stroke="#EA4335" strokeWidth="1.2"/>
-        <circle cx="150" cy="150" r="95" stroke="#34A853" strokeWidth="0.8" strokeDasharray="6 5"/>
-        <circle cx="150" cy="150" r="50" stroke="#FBBC05" strokeWidth="0.6"/>
+        <circle cx="150" cy="150" r="140" stroke="#EA4335" strokeWidth="1.2" />
+        <circle cx="150" cy="150" r="95" stroke="#34A853" strokeWidth="0.8" strokeDasharray="6 5" />
+        <circle cx="150" cy="150" r="50" stroke="#FBBC05" strokeWidth="0.6" />
       </svg>
-
-      {/* Noise overlay for texture */}
       <div className="noise-overlay" />
     </div>
   );
@@ -263,25 +274,93 @@ const GoogleGradientBG = () => {
 const BGMButton = () => {
   const [playing, setPlaying] = useState(false);
   const [visible, setVisible] = useState(false);
+  const [isMobile, setIsMobile] = useState(typeof window !== "undefined" && window.innerWidth < 768);
   const audioRef = useRef(null);
+  const location = useLocation();
+  const isCydropreneur = location.pathname.toLowerCase().startsWith("/events/cydropreneur");
 
   useEffect(() => {
-    audioRef.current = new Audio("/audio/loop.mp3");
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  // Initialize the audio object once
+  useEffect(() => {
+    audioRef.current = new Audio();
     audioRef.current.loop = true;
-    audioRef.current.volume = 0.25;
-    // Show after 1.5s
+    audioRef.current.volume = 1.0;
     setTimeout(() => setVisible(true), 1500);
     return () => {
       audioRef.current.pause();
     };
   }, []);
 
+  // Handle route changes and set default states
+  useEffect(() => {
+    if (!audioRef.current) return;
+
+    // Use loop.mp3 for Cydropreneur, bgm.mp3 for main website
+    const targetSrc = isCydropreneur ? "/audio/loop.mp3" : "/music/bgm.mp3";
+
+    const attemptPlayWithFallback = () => {
+      const playPromise = audioRef.current.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          setPlaying(true);
+        }).catch(() => {
+          // Autoplay blocked by browser policy on refresh
+          setPlaying(false);
+
+          // Setup one-time interaction listeners to bypass autoplay restriction
+          const handleFirstInteraction = () => {
+            if (isCydropreneur && audioRef.current && audioRef.current.paused) {
+              audioRef.current.play().then(() => setPlaying(true)).catch(() => { });
+            }
+            window.removeEventListener("click", handleFirstInteraction);
+            window.removeEventListener("touchstart", handleFirstInteraction);
+            window.removeEventListener("scroll", handleFirstInteraction);
+            window.removeEventListener("keydown", handleFirstInteraction);
+          };
+
+          window.addEventListener("click", handleFirstInteraction, { once: true });
+          window.addEventListener("touchstart", handleFirstInteraction, { once: true });
+          window.addEventListener("scroll", handleFirstInteraction, { once: true });
+          window.addEventListener("keydown", handleFirstInteraction, { once: true });
+        });
+      }
+    };
+
+    // Only update source if it has changed to prevent resetting audio continuously
+    if (!audioRef.current.src.endsWith(targetSrc)) {
+      audioRef.current.src = targetSrc;
+      audioRef.current.load(); // ensure new source is loaded
+
+      if (isCydropreneur) {
+        // Cydropreneur is default ON
+        attemptPlayWithFallback();
+      } else {
+        // Main website is default OFF
+        audioRef.current.pause();
+        setPlaying(false);
+      }
+    } else {
+      // If the source is the same, just sync the playing state (just in case)
+      setPlaying(!audioRef.current.paused);
+      if (isCydropreneur && audioRef.current.paused) {
+        attemptPlayWithFallback();
+      }
+    }
+  }, [location.pathname, isCydropreneur]);
+
   const toggle = () => {
+    if (!audioRef.current) return;
+
     if (playing) {
       audioRef.current.pause();
       setPlaying(false);
     } else {
-      audioRef.current.play().catch(() => {});
+      audioRef.current.play().catch(() => { });
       setPlaying(true);
     }
   };
@@ -290,13 +369,19 @@ const BGMButton = () => {
     <button
       onClick={toggle}
       style={{
-        position: "fixed", bottom: "32px", right: "32px", zIndex: 9998,
-        width: "52px", height: "52px", borderRadius: "50%",
-        background: "rgba(255,255,255,0.7)",
+        position: "fixed",
+        bottom: isMobile && isCydropreneur ? "24px" : "36px",
+        left: isCydropreneur ? (isMobile ? "24px" : "36px") : "auto",
+        right: isCydropreneur ? "auto" : "32px",
+        zIndex: 9998,
+        width: isMobile && isCydropreneur ? "48px" : "52px",
+        height: isMobile && isCydropreneur ? "48px" : "52px",
+        borderRadius: "50%",
+        background: isCydropreneur ? "rgba(18,10,36,0.75)" : "rgba(255,255,255,0.7)",
         backdropFilter: "blur(24px) saturate(200%)",
         WebkitBackdropFilter: "blur(24px) saturate(200%)",
-        border: "1px solid rgba(255,255,255,0.9)",
-        boxShadow: "0 8px 32px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,1)",
+        border: isCydropreneur ? "1px solid rgba(192,132,252,0.4)" : "1px solid rgba(255,255,255,0.9)",
+        boxShadow: isCydropreneur ? "0 8px 32px rgba(168,85,247,0.5)" : "0 8px 32px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,1)",
         display: "flex", alignItems: "center", justifyContent: "center",
         cursor: "pointer",
         opacity: visible ? 1 : 0,
@@ -305,9 +390,8 @@ const BGMButton = () => {
       }}
     >
       {playing ? (
-        // Bars icon
         <div style={{ display: "flex", gap: "3px", alignItems: "flex-end", height: "18px" }}>
-          {[1,0.6,1,0.8].map((h, i) => (
+          {[1, 0.6, 1, 0.8].map((h, i) => (
             <div key={i} style={{
               width: "3px", borderRadius: "2px",
               background: "linear-gradient(180deg,#4285F4,#34A853)",
@@ -317,31 +401,76 @@ const BGMButton = () => {
           ))}
         </div>
       ) : (
-        // Play icon
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-          <path d="M8 5.14v14l11-7-11-7z" fill="#4285F4"/>
+          <path d="M8 5.14v14l11-7-11-7z" fill="#4285F4" />
         </svg>
       )}
     </button>
   );
 };
 
-function App() {
+/* ─── Cyberpunk Cursor (Zero Lag CSS) ─────────────── */
+const CyberpunkCursor = () => {
   useEffect(() => {
-    const bar = document.getElementById("scroll-progress");
-    if (!bar) return;
+    const defaultSvg = `
+      <svg width="32" height="32" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5,5 L11,19 L14,14 L19,11 Z" fill="#4285F4" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>
+    `;
+    const pointerSvg = `
+      <svg width="32" height="32" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5,5 L11,19 L14,14 L19,11 Z" fill="rgba(66, 133, 244, 0.2)" stroke="#4285F4" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+    `;
+    const defaultUrl = `url('data:image/svg+xml;utf8,${encodeURIComponent(defaultSvg)}') 7 7, auto`;
+    const pointerUrl = `url('data:image/svg+xml;utf8,${encodeURIComponent(pointerSvg)}') 7 7, pointer`;
+
+    const style = document.createElement("style");
+    style.id = "cyberpunk-cursor-style";
+    style.innerHTML = `
+      * {
+        cursor: ${defaultUrl} !important;
+      }
+      a, button, [role="button"], input, select, textarea, .cursor-pointer, .interactive {
+        cursor: ${pointerUrl} !important;
+      }
+      a *, button *, [role="button"] * {
+        cursor: ${pointerUrl} !important;
+      }
+    `;
+    document.head.appendChild(style);
+
+    return () => {
+      const el = document.getElementById("cyberpunk-cursor-style");
+      if (el) el.remove();
+    };
+  }, []);
+
+  return null;
+};
+
+function App() {
+  const location = useLocation();
+  const isHome = location.pathname === "/";
+  const isCydropreneur = location.pathname.toLowerCase().startsWith("/events/cydropreneur");
+  const isGallery = location.pathname.toLowerCase().startsWith("/gallery");
+  const isAdminPage = location.pathname.toLowerCase().startsWith("/admin");
+  const barRef = useRef(null);
+
+  useEffect(() => {
+    const bar = barRef.current;
+    if (!bar || !isHome) { bar && (bar.style.width = "0%"); return; }
     const update = () => {
       const total = document.body.scrollHeight - window.innerHeight;
       bar.style.width = ((window.scrollY / total) * 100) + "%";
     };
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
-  }, []);
+  }, [isHome]);
 
   return (
-    <main className="relative min-h-screen w-screen overflow-x-hidden" style={{ cursor: "none", background: "transparent" }}>
-      {/* Scroll progress */}
-      <div id="scroll-progress" style={{
+    <main className="relative min-h-screen w-full overflow-x-hidden" style={{ cursor: (isCydropreneur || isAdminPage || isGallery) ? "auto" : "none", background: "transparent" }}>
+      <div ref={barRef} id="scroll-progress" style={{
         position: "fixed", top: 0, left: 0, height: "2px", width: "0%",
         background: "linear-gradient(90deg,#4285F4,#EA4335,#FBBC05,#34A853)",
         zIndex: 9999, transition: "width 0.1s linear",
@@ -354,24 +483,26 @@ function App() {
         @keyframes bgm-bar-3 { from { height: 70% } to { height: 90% } }
       `}</style>
 
-      <NegativeCursor />
+      {isAdminPage || isGallery ? null : isCydropreneur ? <CyberpunkCursor /> : <NegativeCursor />}
       <GoogleGradientBG />
       <BGMButton />
 
       <div style={{ position: "relative", zIndex: 2 }}>
-        <NavBar />
-        <Hero />
-        <About />
-        <HorizontalScroll />
-        <BigTextScroll />
-        <Features />
-        <StackedCards />
-        <Story />
-        <Events />
-        <Team />
-        <Contact />
-        <VintageMemory />
-        <Footer />
+        {!isCydropreneur && !isAdminPage && <NavBar />}
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/discussion" element={<DiscussionBoard />} />
+          <Route path="/login" element={<DiscussionBoard />} />
+          <Route path="/events" element={<Events />} />
+          <Route path="/events/Cydropreneur" element={<Cydropreneur />} />
+          <Route path="/gallery" element={<Gallery />} />
+          <Route path="/teams" element={<Team />} />
+          <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route path="/admin/dashboard/*" element={<AdminDashboard />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+        {!isCydropreneur && !isAdminPage && <Footer />}
       </div>
     </main>
   );
